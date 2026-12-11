@@ -4,6 +4,10 @@ Last updated: 2026-11-02
 
 ## Infrastructure (shared)
 
+- [ ] **New 2026-12-11: hub tool usage counts (which tools get opened) — merge PR 212, then paste the rules.** Settings → Admin → Tool usage (hub PR `CMCHSGit/cmchs-internal-hub#212`, branch `tool-usage-counts`; README "Tool usage"). Counts only, nothing about who. The PR touches `rules/`, so it waits for someone other than its author to approve (or an owner admin override).
+  - [ ] **Paste `cmchs-internal-hub/rules/firestore.rules` into the Firebase console** (staff schedule project → Firestore → Rules, the whole file) after the merge. Adds the `toolUsage` collection. Until it is published, visits are quietly not saved and the Tool usage page says the rules need updating; nothing else is affected. Tested on the emulator (24 of 24).
+  - [ ] **Look at it with real use after a few days:** Settings → Admin → Tool usage (admins). Counting starts per phone once it has the new version. Tell staff it is there (it counts tools, not people).
+
 - [ ] **New 2026-11-02: CHS Test Bench is in the hub (`/testbench/`, hub `1b90478`) — checks only a person with the real analyser can do.** Built and tested with a simulated frame; not tried on real hardware or against real Simpro.
   - [ ] On a laptop with the ESA612 (Edge or Chrome): open Service → CHS Test Bench, **connect the analyser** (the bench is shown in a frame; the frame is allowed Web Serial, but this is the first time it runs that way), run a test, choose the **Templates** and **Results** folders again (folder access is per address, so once more on each laptop), save the PDF.
   - [ ] **Send to Simpro:** after saving, open the "Send to Simpro" bar, give a real job number, send; check the PDF, results file and .mtr are on the job in Simpro. The person needs Simpro access (admins have it; others in Settings → People and access).
