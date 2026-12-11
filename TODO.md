@@ -4,8 +4,8 @@ Last updated: 2026-11-02
 
 ## Infrastructure (shared)
 
-- [ ] **New 2026-12-11: hub tool usage counts (which tools get opened), and by team.** Settings → Admin → Tool usage (README "Tool usage"). Counts only, nothing about who. Totals merged and live (hub PRs 212, 213; rules published). **By team** is hub PR `CMCHSGit/cmchs-internal-hub#214`, which touches `rules/`, so it waits for someone other than its author to approve (or an owner admin override).
-  - [ ] **After merging #214, paste `cmchs-internal-hub/rules/firestore.rules` into the Firebase console** (staff schedule project → Firestore → Rules, the whole file). Adds `toolUsageTeams`. Until it is published, team counts are quietly not saved and the "Visits by team" table says the rules need updating; the totals are unaffected. Tested on the emulator (26 of 26).
+- [ ] **New 2026-12-11: hub tool usage counts (which tools get opened), and by team.** Settings → Admin → Tool usage (README "Tool usage"). Counts only, nothing about who. Totals merged and live (hub PRs 212, 213; rules published). **By team** is hub PR `CMCHSGit/cmchs-internal-hub#214`, merged and deployed 11 Dec 2026 (admin override).
+  - [x] **Rules for `toolUsageTeams` pasted into the Firebase console** (Jonathan, 11 Dec 2026). Tested on the emulator (26 of 26). Not yet seen on the live page: check the "Visits by team" table fills in after a few days.
   - [ ] **Teams of fewer than 3 people are added together as "Smaller teams"** (`MIN_TEAM_SIZE` in `shared/usage-core.js`). Tell staff the hub counts which teams use a tool (not who).
   - [ ] **Look at it with real use after a few days:** Settings → Admin → Tool usage (admins). Counting starts per phone once it has the new version. Tell staff it is there (it counts tools, not people).
 
