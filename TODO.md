@@ -4,6 +4,12 @@ Last updated: 2026-11-02
 
 ## Infrastructure (shared)
 
+- [ ] **New 2026-12-14: Simpro Jobs Dashboard is live (hub PR 216, merged and deployed; `apps/simprojobs`) — four steps only Jonathan can do.** Dashboard tab with filters, sorting, pinned "Needs a look" (Pending, 7+ days, not marked read), shared Mark as read, Assign technician, and a morning alert for jobs a month in Pending / In progress. Tested with a stand-in Simpro and on the rules emulator; not yet against live Simpro or Firebase.
+  - [ ] **Paste `cmchs-internal-hub/rules/firestore.rules` into the Firebase console** (whole file; adds `simproJobReads`, `simproJobWatch`, `notifications.simproJobs`). Until then the Dashboard says it can't read or save read marks and the "Needs a look" pin is off. NB the file also holds the unpublished `toolUsageTeams`/other changes listed in `rules/README.md`.
+  - [ ] **Deploy the relay:** `git pull`, then from `backend/apps-script/proxy`: `clasp push --force`, `clasp deploy -i <id>` (`backend/README.md`), check the live `/exec`. Until then Assign is refused and the alert never runs.
+  - [ ] **Run `installSimproJobAlertTrigger()` once** in the Apps Script editor (8am NZ, skips weekends). The first run sends ONE push about the whole backlog of jobs already over a month; after that only newly crossing jobs. People can switch it off in Settings → Your notifications.
+  - [ ] **Try Assign on a job nobody minds:** `PATCH {Technicians:[...]}` on a job is unproven against live Simpro (and whether the single-job `GET` lists `Technicians`). The relay refuses safely if it can't check. Also watch the first alert run in Settings → Admin → Jobs (`simpro-job-alerts`).
+
 - [ ] **New 2026-12-11: hub tool usage counts (which tools get opened), and by team.** Settings → Admin → Tool usage (README "Tool usage"). Counts only, nothing about who. Totals merged and live (hub PRs 212, 213; rules published). **By team** is hub PR `CMCHSGit/cmchs-internal-hub#214`, merged and deployed 11 Dec 2026 (admin override).
   - [x] **Rules for `toolUsageTeams` pasted into the Firebase console** (Jonathan, 11 Dec 2026). Tested on the emulator (26 of 26). Not yet seen on the live page: check the "Visits by team" table fills in after a few days.
   - [ ] **Teams of fewer than 3 people are added together as "Smaller teams"** (`MIN_TEAM_SIZE` in `shared/usage-core.js`). Tell staff the hub counts which teams use a tool (not who).
